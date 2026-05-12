@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# todo-app-claude-code
 
-## Getting Started
+Next.js (App Router) + TypeScript + Tailwind CSS で作成した、シンプルなToDoリストWebアプリです。
+AIエンジニア講座の課題提出用に、Cursor + Claude Code を使ってゼロから作成しました。
 
-First, run the development server:
+## 主な機能
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- タスクの追加
+- 完了 / 未完了の切り替え
+- タスクの削除
+- localStorage への自動保存（ブラウザを閉じてもタスクが残ります）
+- タスクが0件のときの案内表示
+- スマホでも見やすいレスポンシブUI
+
+## 技術スタック
+
+- [Next.js](https://nextjs.org/) 16 (App Router)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/) v4
+- React 19
+
+## ディレクトリ構成
+
+```
+todo-app-claude-code/
+├── app/
+│   ├── globals.css        # Tailwindの読み込みとフォント指定
+│   ├── layout.tsx         # ルートレイアウト・メタデータ
+│   └── page.tsx           # ToDo画面のコンテナ
+├── components/
+│   ├── EmptyState.tsx     # タスクが0件のときの案内
+│   ├── TodoInput.tsx      # タスク追加フォーム
+│   └── TodoItem.tsx       # 個別タスクの表示（完了切替・削除）
+├── lib/
+│   ├── types.ts           # Todo型の定義
+│   └── useTodos.ts        # localStorage連携のカスタムフック
+└── README.md
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## セットアップ
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# 依存パッケージのインストール
+npm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# 開発サーバーの起動
+npm run dev
+```
 
-## Learn More
+ブラウザで [http://localhost:3000](http://localhost:3000) を開くとアプリが表示されます。
 
-To learn more about Next.js, take a look at the following resources:
+## ビルド / 本番起動
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run build
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 動作確認のポイント
 
-## Deploy on Vercel
+1. 入力欄にテキストを入れて「追加する」を押すとタスクが追加される
+2. チェックボックスで完了 / 未完了が切り替わる（完了時は打ち消し線とグレー表示）
+3. 「削除」ボタンでタスクが削除される
+4. タスクが0件の場合は案内メッセージが表示される
+5. ブラウザを閉じて再度開いてもタスクが残っている（localStorage 保存）
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 設計メモ
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- 画面のロジックはクライアントコンポーネント (`app/page.tsx`) に集約しています。
+- localStorage へのアクセスは `lib/useTodos.ts` のカスタムフックに閉じ込め、SSR 時に `window` を参照しないようにしています（初回マウント後にハイドレーション）。
+- UI部品（入力フォーム / タスク行 / 空状態）は `components/` に分割し、見通しを優先しました。
+- タッチ操作しやすいようにボタン・入力欄は高さ十分（最低 44px 以上）の余白を確保しています。
